@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yarab Stores – Premium Dress Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d28a;
+      --cream: #fdf6ec;
+      --deep: #1a1208;
+      --brown: #3b2a14;
+      --mid: #7a5c30;
+      --white: #ffffff;
+      --shadow: 0 8px 40px rgba(26,18,8,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(26,18,8,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 600;
+      color: var(--gold); letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); font-weight: 300; font-style: italic; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: 0.82rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--deep);
+      padding: 0.55rem 1.5rem; border: none; cursor: pointer;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1208 0%, #2e1f0a 50%, #3b2a14 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      position: relative; overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    }
+    .hero-tag {
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards; opacity: 0;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300; color: var(--white);
+      line-height: 1.05; letter-spacing: 0.02em;
+      animation: fadeUp 0.8s 0.2s ease forwards; opacity: 0;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 1.5rem; font-size: 1rem; font-weight: 300;
+      color: rgba(255,255,255,0.55); letter-spacing: 0.08em;
+      max-width: 480px;
+      animation: fadeUp 0.8s 0.4s ease forwards; opacity: 0;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; margin-top: 3rem;
+      animation: fadeUp 0.8s 0.6s ease forwards; opacity: 0;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--deep);
+      padding: 0.9rem 2.4rem; border: none; cursor: pointer;
+      font-family: 'Jost', sans-serif; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.9rem 2.4rem; border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer; font-family: 'Jost', sans-serif; font-size: 0.85rem;
+      font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .shop-section {
+      padding: 7rem 5%;
+      display: flex; align-items: center; gap: 6%;
+      background: var(--white);
+    }
+    .shop-img-wrap { flex: 0 0 45%; position: relative; }
+    .shop-img-wrap::before {
+      content: '';
+      position: absolute; top: -20px; left: -20px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--gold); z-index: 0;
+    }
+    .shop-img-wrap img {
+      width: 100%; display: block;
+      position: relative; z-index: 1;
+      object-fit: cover;
+      filter: brightness(0.97) saturate(1.08);
+    }
+    .shop-img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e8d28a22, #c9a84c33);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      border: 1px dashed var(--gold);
+      color: var(--mid); font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; gap: 0.5rem;
+    }
+    .shop-img-placeholder svg { opacity: 0.4; }
+    .shop-info { flex: 1; }
+    .section-tag {
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: block;
+    }
+    .shop-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .shop-info p {
+      color: var(--mid); line-height: 1.9; font-size: 0.97rem;
+      font-weight: 300; margin-bottom: 2rem;
+    }
+    .features { display: flex; flex-direction: column; gap: 1rem; }
+    .feature { display: flex; align-items: flex-start; gap: 1rem; }
+    .feature-icon {
+      width: 36px; height: 36px; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--deep); font-size: 1rem;
+    }
+    .feature-text h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .feature-text p { font-size: 0.82rem; color: var(--mid); margin: 0; }
+    .marquee-strip {
+      background: var(--gold);
+      padding: 0.85rem 0; overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--deep); font-weight: 500; margin: 0 2.5rem;
+    }
+    .categories {
+      padding: 7rem 5%;
+      background: var(--cream);
+      text-align: center;
+    }
+    .categories h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .categories > p {
+      color: var(--mid); font-size: 0.95rem; font-weight: 300;
+      max-width: 500px; margin: 0 auto 4rem; line-height: 1.8;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .cat-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+      background: linear-gradient(145deg, #2e1f0a, #1a1208);
+    }
+    .cat-card:hover .cat-overlay { opacity: 1; }
+    .cat-card:hover .cat-img { transform: scale(1.06); }
+    .cat-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; opacity: 0.6;
+    }
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.9) 0%, transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 1.5rem;
+      opacity: 0.85; transition: opacity 0.4s;
+    }
+    .cat-overlay h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; color: var(--white); font-weight: 400; margin-bottom: 0.3rem;
+    }
+    .cat-overlay span { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+    .featured {
+      padding: 7rem 5%;
+      background: var(--deep);
+      text-align: center;
+    }
+    .featured h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .featured h2 em { color: var(--gold); font-style: italic; }
+    .featured > p {
+      color: rgba(255,255,255,0.4); font-size: 0.9rem; margin-bottom: 4rem;
+      font-weight: 300; letter-spacing: 0.05em;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem; text-align: left;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      overflow: hidden; transition: transform 0.3s, border-color 0.3s; cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-img { aspect-ratio: 3/4; position: relative; overflow: hidden; }
+    .product-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center; font-size: 5rem;
+    }
+    .product-overlay {
+      position: absolute; inset: 0; background: rgba(26,18,8,0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .overlay-btn {
+      background: var(--gold); color: var(--deep);
+      padding: 0.7rem 1.8rem; font-family: 'Jost', sans-serif;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; border: none; cursor: pointer;
+    }
+    .product-info { padding: 1.2rem; }
+    .product-info h4 { color: var(--white); font-size: 0.95rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .product-info .price { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; }
+    .product-info .badge {
+      display: inline-block; background: var(--gold); color: var(--deep); font-size: 0.65rem;
+      padding: 0.15rem 0.5rem; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-left: 0.5rem; vertical-align: middle;
+    }
+    .why-us { padding: 7rem 5%; background: var(--white); text-align: center; }
+    .why-us h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .why-us > p { color: var(--mid); max-width: 500px; margin: 0 auto 4rem; font-weight: 300; line-height: 1.8; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+    .why-card {
+      padding: 2.5rem 1.5rem; border: 1px solid #e8d28a55;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.8; font-weight: 300; }
+    .testimonials { padding: 7rem 5%; background: var(--cream); text-align: center; }
+    .testimonials h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .testimonials > p { color: var(--mid); margin-bottom: 4rem; font-weight: 300; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; text-align: left; }
+    .testi-card { background: var(--white); padding: 2.5rem; border-left: 3px solid var(--gold); }
+    .testi-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--brown); line-height: 1.8; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center;
+      justify-content: center; color: var(--deep); font-weight: 600; font-size: 1rem;
+    }
+    .testi-author h4 { font-size: 0.9rem; font-weight: 500; }
+    .testi-author span { font-size: 0.78rem; color: var(--mid); }
+    .contact {
+      padding: 7rem 5%;
+      background: var(--deep);
+      display: flex; gap: 8%; align-items: flex-start;
+    }
+    .contact-left { flex: 1; }
+    .contact-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+      color: var(--white); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .contact-left h2 em { color: var(--gold); }
+    .contact-left p { color: rgba(255,255,255,0.45); font-weight: 300; line-height: 1.9; margin-bottom: 2.5rem; font-size: 0.95rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon {
+      width: 38px; height: 38px; background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-item-text h4 { color: var(--white); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .contact-item-text p { color: rgba(255,255,255,0.5); font-size: 0.83rem; line-height: 1.6; font-weight: 300; }
+    .contact-right { flex: 1; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: flex; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; flex: 1; }
+    .form-group label {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 0.4rem;
+    }
+    .form-group input, .form-group textarea {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+      color: var(--white); padding: 0.85rem 1rem;
+      font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300;
+      outline: none; transition: border-color 0.3s; resize: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-submit {
+      background: var(--gold); color: var(--deep);
+      padding: 1rem 2.5rem; border: none; cursor: pointer;
+      font-family: 'Jost', sans-serif; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      align-self: flex-start; transition: all 0.3s; margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+    footer {
+      background: #0e0b04;
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-top { display: flex; gap: 5%; margin-bottom: 3rem; flex-wrap: wrap; }
+    .footer-brand { flex: 0 0 30%; }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--gold);
+      font-weight: 600; letter-spacing: 0.08em; margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--white); font-weight: 300; font-style: italic; }
+    .footer-brand p { color: rgba(255,255,255,0.35); font-size: 0.85rem; line-height: 1.8; font-weight: 300; }
+    .footer-col h4 {
+      color: var(--gold); font-size: 0.72rem;
+      letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.4); text-decoration: none;
+      font-size: 0.85rem; font-weight: 300; transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.25); font-size: 0.78rem; font-weight: 300; }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+    .whatsapp-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      background: #25d366; color: white;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (max-width: 768px) {
+      .shop-section { flex-direction: column; }
+      .shop-img-wrap { flex: none; width: 100%; }
+      .contact { flex-direction: column; }
+      .form-row { flex-direction: column; }
+      .nav-links { display: none; }
+      .footer-top { flex-direction: column; }
+      .footer-brand { flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Yarab <span>Stores</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Our Shop</a></li>
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#featured">New Arrivals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:9962106986" class="nav-cta">Call Now</a>
+</nav>
+
+<section class="hero">
+  <p class="hero-tag">✦ Premium Dress Collection ✦</p>
+  <h1>Elegance<br>Defined at<br><em>Yarab Stores</em></h1>
+  <p class="hero-sub">Discover timeless fashion crafted for every occasion — from festive wear to everyday elegance.</p>
+  <div class="hero-btns">
+    <a href="#categories" class="btn-primary">Shop Collection</a>
+    <a href="#shop" class="btn-outline">Our Story</a>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>New Arrivals</span><span>★</span>
+    <span>Exclusive Designs</span><span>★</span>
+    <span>Bridal Wear</span><span>★</span>
+    <span>Casual Dresses</span><span>★</span>
+    <span>Party Wear</span><span>★</span>
+    <span>Kids Collection</span><span>★</span>
+    <span>Designer Suits</span><span>★</span>
+    <span>New Arrivals</span><span>★</span>
+    <span>Exclusive Designs</span><span>★</span>
+    <span>Bridal Wear</span><span>★</span>
+    <span>Casual Dresses</span><span>★</span>
+    <span>Party Wear</span><span>★</span>
+    <span>Kids Collection</span><span>★</span>
+    <span>Designer Suits</span><span>★</span>
+  </div>
+</div>
+
+<section class="shop-section" id="shop">
+  <div class="shop-img-wrap">
+    <!--
+      TO ADD YOUR SHOP IMAGE:
+      1. Save your image in the same folder as this file (e.g. shop.jpg)
+      2. Delete the <div class="shop-img-placeholder">...</div> below
+      3. Replace it with: <img src="shop.jpg" alt="Yarab Stores">
+    -->
+    <img src="shop.jpg" alt="Yarab Stores">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+      </svg>
+      <p>Add your shop image here</p>
+      <p style="font-size:0.72rem;opacity:0.6">Replace this div with &lt;img src="shop.jpg"&gt;</p>
+    </div>
+  </div>
+  <div class="shop-info">
+    <span class="section-tag">✦ Welcome to Yarab Stores</span>
+    <h2>Your Destination for Premium Fashion in Abiramam</h2>
+    <p>Nestled in the heart of Abiramam, Yarab Stores brings you a handpicked collection of the finest dresses — from elegant festive wear to chic daily styles. Every piece is chosen with care, ensuring quality, style, and value for our valued customers.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <div class="feature-text">
+          <h4>Premium Quality Fabrics</h4>
+          <p>Only the finest materials, carefully curated for comfort and lasting wear.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">♛</div>
+        <div class="feature-text">
+          <h4>Exclusive Designs</h4>
+          <p>Styles you won't find anywhere else — unique and trend-forward.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">★</div>
+        <div class="feature-text">
+          <h4>Trusted by Families</h4>
+          <p>Serving the community of Abiramam with love, trust, and the best prices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <span class="section-tag">✦ Browse by Style</span>
+  <h2>Shop Our Collections</h2>
+  <p>From traditional elegance to modern chic — find your perfect look across our curated categories.</p>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#2e1f0a,#4a2e12);">👗</div>
+      <div class="cat-overlay"><h3>Bridal Wear</h3><span>Timeless elegance</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#1a2e2e,#0a3b3b);">✨</div>
+      <div class="cat-overlay"><h3>Party Wear</h3><span>Be the spotlight</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#1a1a2e,#2e1a4a);">🌸</div>
+      <div class="cat-overlay"><h3>Casual Dresses</h3><span>Everyday elegance</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#2e2a1a,#4a3e14);">🧵</div>
+      <div class="cat-overlay"><h3>Designer Suits</h3><span>Tailored perfection</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#1a2e1a,#143b14);">🎀</div>
+      <div class="cat-overlay"><h3>Kids Collection</h3><span>Sweet & stylish</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg" style="background:linear-gradient(135deg,#2e1a1a,#4a1414);">💎</div>
+      <div class="cat-overlay"><h3>Sarees & Lehengas</h3><span>Traditional grace</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="featured">
+  <span class="section-tag" style="color:var(--gold)">✦ New Arrivals</span>
+  <h2>Featured <em>Pieces</em></h2>
+  <p>Handpicked for you — the latest and most loved styles at Yarab Stores.</p>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-bg" style="background:linear-gradient(135deg,#2e1f0a,#4a2e12)">👗</div>
+        <div class="product-overlay"><button class="overlay-btn">View Details</button></div>
+      </div>
+      <div class="product-info">
+        <h4>Silk Embroidered Anarkali</h4>
+        <span class="price">₹2,499 <span class="badge">New</span></span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-bg" style="background:linear-gradient(135deg,#0a1a2e,#14284a)">✨</div>
+        <div class="product-overlay"><button class="overlay-btn">View Details</button></div>
+      </div>
+      <div class="product-info">
+        <h4>Net Bridal Lehenga Set</h4>
+        <span class="price">₹6,999 <span class="badge">Trending</span></span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-bg" style="background:linear-gradient(135deg,#1a2e1a,#143b14)">🌸</div>
+        <div class="product-overlay"><button class="overlay-btn">View Details</button></div>
+      </div>
+      <div class="product-info">
+        <h4>Cotton Floral Kurti</h4>
+        <span class="price">₹899</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-bg" style="background:linear-gradient(135deg,#2e1a2e,#4a1450)">💎</div>
+        <div class="product-overlay"><button class="overlay-btn">View Details</button></div>
+      </div>
+      <div class="product-info">
+        <h4>Banarasi Silk Saree</h4>
+        <span class="price">₹4,299 <span class="badge">Hot</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-us">
+  <span class="section-tag">✦ Why Choose Us</span>
+  <h2>The Yarab Difference</h2>
+  <p>We're not just a store — we're your trusted fashion partner in Abiramam.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>Curated Collections</h3>
+      <p>Every item is personally selected to ensure style and quality that delights.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h3>Best Prices</h3>
+      <p>Premium fashion at prices that respect your budget — always fair, always great value.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h3>Trusted Service</h3>
+      <p>Years of serving Abiramam families with honesty, warmth, and dedication.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📦</div>
+      <h3>Wide Range</h3>
+      <p>From kids to bridal — we have something beautiful for every family member.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <span class="section-tag">✦ Customer Love</span>
+  <h2>What Our Customers Say</h2>
+  <p>Real words from our beloved Abiramam community.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p>"Yarab Stores has the most beautiful bridal collection I've seen in the whole Ramnad district. My daughter's wedding dress was absolutely stunning!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div><h4>Fathima Begum</h4><span>Abiramam</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p>"Amazing quality and unbeatable prices. I always come to Yarab Stores for Eid shopping. The staff are so helpful and kind."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div><h4>Raheema</h4><span>Ramanathapuram</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p>"Best dress shop in Abiramam! I bought my kids' outfits here for the school annual day and everyone complimented them. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div><h4>Sumayya</h4><span>Abiramam</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <span class="section-tag">✦ Find Us</span>
+    <h2>Visit <em>Yarab Stores</em><br>Today</h2>
+    <p>Come experience the collection in person. We'd love to welcome you and help you find your perfect outfit.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <h4>Address</h4>
+          <p>9J, Ismail Street<br>Periya Pallivasal Complex<br>Abiramam, Ramanathapuram District</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <h4>Phone / WhatsApp</h4>
+          <p><a href="tel:9962106986" style="color:var(--gold);text-decoration:none">+91 99621 06986</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div class="contact-item-text">
+          <h4>Opening Hours</h4>
+          <p>Monday – Saturday: 9:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 7:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <span class="section-tag">✦ Send a Message</span>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What are you looking for?</label>
+        <input type="text" placeholder="e.g., Bridal lehenga, casual kurti..."/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Any specific requirements or questions?"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! We will contact you soon. 📞')">Send Enquiry ✦</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Yarab <span>Stores</span></div>
+      <p>Your trusted premium dress store in Abiramam, Ramanathapuram. Quality fashion for every occasion and every family.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Bridal Wear</a></li>
+        <li><a href="#">Party Wear</a></li>
+        <li><a href="#">Casual Dresses</a></li>
+        <li><a href="#">Designer Suits</a></li>
+        <li><a href="#">Kids Collection</a></li>
+        <li><a href="#">Sarees & Lehengas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#shop">Our Story</a></li>
+        <li><a href="#categories">All Collections</a></li>
+        <li><a href="#featured">New Arrivals</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="tel:9962106986">Call Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">9J, Ismail Street</a></li>
+        <li><a href="#">Periya Pallivasal Complex</a></li>
+        <li><a href="#">Abiramam, Ramnad Dist</a></li>
+        <li><a href="tel:9962106986">+91 99621 06986</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Yarab Stores. All rights reserved.</p>
+    <p>Made with ♥ for Abiramam</p>
+  </div>
+</footer>
+
+<a class="whatsapp-btn" href="https://wa.me/919962106986?text=Hi%20Yarab%20Stores!%20I%20am%20interested%20in%20your%20collection." target="_blank" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
